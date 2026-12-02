@@ -1,0 +1,55 @@
+# Dependabot configuration.
+#
+# Two ecosystems are watched:
+#
+#   - npm: weekly version-update PRs, grouped so related packages move
+#     together. Groups take minor and patch updates only; each major opens
+#     its own PR so one breaking upgrade can't hold back the rest.
+#
+#   - github-actions: keeps actions used in `.github/workflows/*` current.
+#
+# Security updates (when enabled in repository settings) are separate from
+# this file and always open against the default branch.
+#
+# See https://docs.github.com/en/code-security/dependabot/dependabot-version-updates
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Edmonton
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      credential-packages:
+        update-types: [minor, patch]
+        patterns:
+          - "@digitalbazaar/*"
+          - "jsonld-signatures"
+      build-tooling:
+        update-types: [minor, patch]
+        patterns:
+          - "vite"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: America/Edmonton
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore(actions)
+    groups:
+      github-actions:
+        patterns:
+          - "*"
